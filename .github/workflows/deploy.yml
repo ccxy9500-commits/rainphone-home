@@ -19,11 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - run: npm install
+
       - run: npm run build -- --base=/rainphone-home/
+
+      - name: Include 36-image preview
+        run: |
+          test -f rainphone-home-36.html
+          cp rainphone-home-36.html dist/rainphone-home-36.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
