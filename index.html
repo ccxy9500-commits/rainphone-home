@@ -1,31 +1,6 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f7e8e5" />
-  <title>Rainphone · Couple Home Prototype</title>
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body>
-  <main id="app">
-    <header class="topbar">
-      <div>
-        <div class="eyebrow">RAINPHONE · PRIVATE WORLD</div>
-        <h1>我们的家</h1>
-      </div>
-      <div class="status">3D HOME · PREVIEW</div>
-    </header>
-    <section class="stage" aria-label="3D room">
-      <canvas id="scene"></canvas>
-      <div class="hint" id="hint">单指拖动旋转 · 双指缩放</div>
-      <div class="loading" id="loading">正在准备 3D 房间…</div>
-    </section>
-    <footer class="bottom">
-      <div><span class="dot"></span> 独立原型 · 尚未连接 Rainphone</div>
-      <button id="reset" type="button">重置视角</button>
-    </footer>
-  </main>
-  <script type="module" src="./main.js"></script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f8edf0"><title>Rainphone · 角色换装预览</title><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff9f7,#f5e8ee);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#594b50}.app{max-width:540px;margin:auto;min-height:100vh;padding:18px 16px 30px}.head{text-align:center;padding:10px 0 14px}.head h1{font-size:21px;letter-spacing:1px;margin:0 0 5px}.head p{font-size:12px;color:#9b858e;margin:0}.stage{height:min(59vh,620px);min-height:390px;display:flex;justify-content:center;align-items:end;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 40%,#fff 0,#fff9fa 45%,#f0e0e7 100%);box-shadow:0 10px 30px #a9849220;position:relative}.stage:after{content:"";position:absolute;bottom:18px;width:55%;height:16px;border-radius:50%;background:#8e6d7920;filter:blur(9px)}.person{height:96%;max-width:100%;aspect-ratio:756/1344;position:relative;z-index:1}.person img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.tabs{display:flex;gap:8px;margin:15px 0 12px}.tabs button,.choices button{border:1px solid #ead8df;background:#fffafc;color:#735e67;border-radius:999px;padding:10px 14px;font-size:13px}.tabs button.active,.choices button.active{background:#d98da8;color:white;border-color:#d98da8}.panel{background:#ffffffa8;border:1px solid #f0dfe6;border-radius:18px;padding:13px;margin-top:10px}.label{font-size:12px;color:#987e89;margin:0 0 10px}.choices{display:flex;flex-wrap:wrap;gap:8px}.note{text-align:center;font-size:11px;color:#a58f98;margin:14px 0 0;line-height:1.6}
+</style></head><body><main class="app"><header class="head"><h1>Rainphone · 角色换装</h1><p>独立素材预览 · 不连接正式 Rainphone</p></header><section class="stage"><div class="person"><img id="body"><img id="outfit"><img id="hair"></div></section><div class="tabs"><button class="active" data-g="girl">女生</button><button data-g="boy">男生</button></div><section class="panel"><p class="label">服装</p><div class="choices" id="outfits"></div></section><section class="panel"><p class="label">发型</p><div class="choices" id="hairs"></div></section><p class="note">当前版本先验证身体、整套服装与发型的叠加。鞋袜、发饰等独立配件还需逐件校准位置，暂未强行贴到人物上。</p></main><script>
+const data={girl:{body:'girl_body',outfits:[['睡衣','girl_pajamas'],['日常','girl_casual'],['正式','girl_formal']],hairs:[['长卷发','girl_hair_1'],['长发款式 2','girl_hair_2'],['长发款式 3','girl_hair_3'],['长发款式 4','girl_hair_4']]},boy:{body:'boy_body',outfits:[['睡衣','boy_pajamas'],['日常','boy_casual'],['正式','boy_formal']],hairs:[['发型 1','boy_hair_1'],['发型 2','boy_hair_2'],['发型 3','boy_hair_3'],['发型 4','boy_hair_4'],['发型 5','boy_hair_5']]}};
+let gender='girl',oi=0,hi=0;const el=id=>document.getElementById(id);function render(){let d=data[gender];el('body').src='assets/'+d.body+'.png';el('outfit').src='assets/'+d.outfits[oi][1]+'.png';el('hair').src='assets/'+d.hairs[hi][1]+'.png';el('outfits').innerHTML='';d.outfits.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x[0];b.className=i===oi?'active':'';b.onclick=()=>{oi=i;render()};el('outfits').append(b)});el('hairs').innerHTML='';d.hairs.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x[0];b.className=i===hi?'active':'';b.onclick=()=>{hi=i;render()};el('hairs').append(b)});document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('active',b.dataset.g===gender))}document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gender=b.dataset.g;oi=0;hi=0;render()});render();
+</script></body></html>
